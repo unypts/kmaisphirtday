@@ -22,22 +22,22 @@ const CONFIG = {
 
   /* THE 3 SONGS. Put the mp3 files in the assets folder with these file names. */
   songs: [
-    { file: "assets/song1.mp3", title: "track10",                    artist: "Charli XCX",     color: "pink"  },
-    { file: "assets/song2.mp3", title: "Cigarette Smoke",            artist: "Olivia Rodrigo", color: "lilac" },
-    { file: "assets/song3.mp3", title: "Take Me Home 4Christmas",    artist: "Olivia Rodrigo", color: "wine"  }
+    { file: "song1.mp3", title: "track10",                    artist: "Charli XCX",     color: "pink"  },
+    { file: "song2.mp3", title: "Cigarette Smoke",            artist: "Olivia Rodrigo", color: "lilac" },
+    { file: "song3.mp3", title: "Take Me Home 4Christmas",    artist: "Olivia Rodrigo", color: "wine"  }
   ],
 
   /* IMAGES — write the name WITHOUT the extension. The site finds .jpg / .jpeg / .png / .webp by itself. */
   backgrounds: {
-    page1: "assets/background1",
-    page3: "assets/background2"
+    page1: "background1",
+    page3: "background2"
   },
 
   /* PAGE 3 — three little pictures (names without extension) + optional tiny captions */
   pics: [
-    { file: "assets/pic1", caption: "" },
-    { file: "assets/pic2", caption: "" },
-    { file: "assets/pic3", caption: "" }
+    { file: "pic1", caption: "" },
+    { file: "pic2", caption: "" },
+    { file: "pic3", caption: "" }
   ],
 
   /* PAGE 3 — the letter. One line = one paragraph. */
