@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Special+Elite&family=Reenie+Beanie&family=Oswald:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ PAGE 1 — greeting ============ -->
+<section class="page active" id="page1" data-bg="background1">
+  <div class="p1-inner">
+    <h1 id="p1Title"></h1>
+    <button class="btn" id="openGift"></button>
+  </div>
+</section>
+
+<!-- ============ PAGE 2 — cassettes ============ -->
+<section class="page" id="page2">
+  <h2 class="p2-title" id="p2Title"></h2>
+  <p class="p2-sub" id="p2Sub"></p>
+  <div class="tapes" id="tapes"></div>
+  <button class="btn btn-next" id="toPage3" hidden></button>
+</section>
+
+<!-- ============ PAGE 3 — pics, letter, bouquet ============ -->
+<section class="page" id="page3" data-bg="background2">
+  <div class="p3-wrap">
+    <div class="pics" id="pics"></div>
+
+    <div class="p3-main">
+      <article class="letter">
+        <h3 id="letterTo"></h3>
+        <div id="letterBody"></div>
+        <p class="sign" id="letterSign"></p>
+      </article>
+
+      <!-- Bouquet: lilies + a few unusual flowers, drawn as SVG code -->
+      <svg class="bouquet" viewBox="0 0 320 400" role="img" aria-label="A bouquet of lilies and unusual flowers">
+        <defs>
+          <!-- one lily: 6 pointed petals, a darker streak, stamens -->
+          <g id="lily">
+            <g id="lp">
+              <path d="M0 0 C 14 -22, 15 -52, 0 -74 C -15 -52, -14 -22, 0 0Z" fill="currentColor"/>
+              <path d="M0 -6 C 3 -26, 3 -46, 0 -66" stroke="#782D43" stroke-opacity=".45" stroke-width="2.2" fill="none"/>
+              <g fill="#782D43" fill-opacity=".55"><circle cx="-3" cy="-24" r="1.3"/><circle cx="3.5" cy="-32" r="1.3"/><circle cx="-2.5" cy="-40" r="1.2"/><circle cx="2" cy="-18" r="1.1"/></g>
+            </g>
+            <use href="#lp" transform="rotate(0)"/><use href="#lp" transform="rotate(60)"/><use href="#lp" transform="rotate(120)"/>
+            <use href="#lp" transform="rotate(180)"/><use href="#lp" transform="rotate(240)"/><use href="#lp" transform="rotate(300)"/>
+            <g stroke="#782D43" stroke-width="1.6" stroke-linecap="round">
+              <path d="M0 0 L-14 -26"/><path d="M0 0 L2 -32"/><path d="M0 0 L15 -24"/><path d="M0 0 L-6 -20"/>
+            </g>
+            <g fill="#a8661f"><ellipse cx="-14" cy="-28" rx="3" ry="5" transform="rotate(-25 -14 -28)"/><ellipse cx="2" cy="-34" rx="3" ry="5"/><ellipse cx="15" cy="-26" rx="3" ry="5" transform="rotate(28 15 -26)"/></g>
+          </g>
+          <!-- ranunculus: layered swirl -->
+          <g id="ranu">
+            <circle r="26" fill="currentColor"/>
+            <circle r="20" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+            <circle r="14" fill="none" stroke="#782D43" stroke-opacity=".35" stroke-width="2"/>
+            <circle r="8" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+            <circle r="3" fill="#782D43" fill-opacity=".5"/>
+          </g>
+        </defs>
+
+        <!-- stems -->
+        <g fill="none" stroke="#5b6b4e" stroke-width="3.2" stroke-linecap="round">
+          <path d="M160 330 C 158 250, 150 190, 150 128"/>
+          <path d="M160 330 C 150 270, 110 220, 96 160"/>
+          <path d="M160 330 C 172 270, 215 225, 226 172"/>
+          <path d="M160 330 C 140 280, 70 250, 56 210"/>
+          <path d="M160 330 C 182 285, 255 255, 268 214"/>
+          <path d="M160 330 C 160 270, 190 200, 200 112" stroke-width="2.4"/>
+          <path d="M160 330 C 150 250, 120 170, 118 90" stroke-width="2.4"/>
+        </g>
+        <!-- eucalyptus sprigs -->
+        <g fill="#8aa08a">
+          <ellipse cx="40" cy="168" rx="8" ry="12" transform="rotate(-40 40 168)"/><ellipse cx="56" cy="150" rx="8" ry="12" transform="rotate(-20 56 150)"/><ellipse cx="34" cy="192" rx="8" ry="12" transform="rotate(-55 34 192)"/>
+          <ellipse cx="284" cy="170" rx="8" ry="12" transform="rotate(40 284 170)"/><ellipse cx="268" cy="150" rx="8" ry="12" transform="rotate(20 268 150)"/><ellipse cx="290" cy="194" rx="8" ry="12" transform="rotate(55 290 194)"/>
+        </g>
+        <!-- billy buttons (yellow balls on thin stems) -->
+        <g fill="none" stroke="#5b6b4e" stroke-width="2"><path d="M160 330 C 130 260, 100 150, 74 118"/><path d="M160 330 C 190 255, 238 150, 252 110"/></g>
+        <g fill="#e2b33c"><circle cx="74" cy="116" r="9"/><circle cx="252" cy="108" r="9"/></g>
+        <!-- baby's-breath dots -->
+        <g fill="#EEE8DC" fill-opacity=".95">
+          <circle cx="100" cy="104" r="3"/><circle cx="108" cy="96" r="2.4"/><circle cx="94" cy="96" r="2.2"/><circle cx="222" cy="98" r="3"/><circle cx="231" cy="106" r="2.4"/><circle cx="215" cy="108" r="2.2"/>
+          <circle cx="170" cy="70" r="2.6"/><circle cx="160" cy="76" r="2.2"/><circle cx="182" cy="78" r="2.2"/>
+        </g>
+
+        <!-- flowers -->
+        <g color="#f6e6ee"><use href="#lily" transform="translate(150 118) scale(.95) rotate(8)"/></g>
+        <g color="#f4cddb"><use href="#lily" transform="translate(96 160) scale(.8) rotate(-18)"/></g>
+        <g color="#ffffff"><use href="#lily" transform="translate(226 170) scale(.82) rotate(22)"/></g>
+        <g color="#e9c7d5"><use href="#ranu" transform="translate(58 214) scale(.9)"/></g>
+        <g color="#d9a3b8"><use href="#ranu" transform="translate(268 214) scale(.85)"/></g>
+        <g color="#f9efe4"><use href="#lily" transform="translate(120 82) scale(.5) rotate(-30)"/></g>
+        <g color="#f4cddb"><use href="#lily" transform="translate(200 96) scale(.5) rotate(30)"/></g>
+
+        <!-- paper wrap + ribbon -->
+        <path d="M70 270 L160 396 L250 270 Q160 304 70 270Z" fill="#EEE8DC" stroke="#A6A0A0" stroke-width="1.5"/>
+        <path d="M70 270 Q160 304 250 270 L236 262 Q160 288 84 262Z" fill="#E9C7D5" stroke="#A6A0A0" stroke-width="1"/>
+        <path d="M160 296 L160 392" stroke="#A6A0A0" stroke-opacity=".6" stroke-width="1"/>
+        <g fill="#782D43"><path d="M160 292 C 140 276, 128 296, 160 300 C 192 296, 180 276, 160 292Z"/><path d="M158 298 L146 330 L156 324 L160 336Z"/><path d="M162 298 L174 330 L164 324 L160 336Z"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MINI CASSETTE PLAYER (appears after she picks a song, stays on every page) ============ -->
+<div class="player" id="player" hidden>
+  <svg class="buds" viewBox="0 0 120 70" aria-hidden="true">
+    <path d="M119 6 C 96 4, 62 14, 40 40" fill="none" stroke="#EEE8DC" stroke-width="1.6"/>
+    <g fill="#fff" stroke="#A6A0A0" stroke-width="1">
+      <ellipse cx="34" cy="44" rx="9" ry="8"/><rect x="38" y="46" width="5" height="20" rx="2.5"/>
+      <ellipse cx="14" cy="50" rx="9" ry="8"/><rect x="18" y="52" width="5" height="16" rx="2.5"/>
+    </g>
+  </svg>
+  <div class="deck">
+    <div class="deck-window"><i class="reel"></i><i class="reel"></i></div>
+    <div class="deck-info"><span class="np-label">now playing</span><span class="np" id="nowPlaying"></span></div>
+    <div class="deck-bar"><b id="bar"></b></div>
+    <div class="deck-btns">
+      <button id="prevBtn" aria-label="Previous song">⏮</button>
+      <button id="ppBtn" aria-label="Play or pause">❚❚</button>
+      <button id="nextBtn" aria-label="Next song">⏭</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
