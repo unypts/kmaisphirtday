@@ -1,27 +1,23 @@
 
 /* =====================================================================
-   SIMPLE BIRTHDAY SITE — script.js
-   Everything you want to customize is in the CONFIG section.
+   BIRTHDAY WEBSITE — FINAL SCRIPT
+   All images and music are stored in the ROOT directory.
+   No assets folder required.
    ===================================================================== */
-
-/* ★★★ CUSTOMIZATION AREA ★★★ */
 
 const CONFIG = {
 
-  /* PAGE 1 */
   page1: {
     title: "HABBY BHIRTDAY KAMILOCHKA",
     button: "Open the gift"
   },
 
-  /* PAGE 2 — CASSETTES */
   page2: {
     title: "Tvoy vibe songs",
     subtitle: "choose a tape",
     nextButton: "Next ✦"
   },
 
-  /* SONGS — ALL FILES ARE IN THE MAIN GITHUB FOLDER */
   songs: [
     {
       file: "song1.mp3",
@@ -43,20 +39,17 @@ const CONFIG = {
     }
   ],
 
-  /* BACKGROUNDS — filenames without extensions */
   backgrounds: {
     page1: "background1",
     page3: "background2"
   },
 
-  /* PICTURES — filenames without extensions */
   pics: [
     { file: "pic1", caption: "" },
     { file: "pic2", caption: "" },
     { file: "pic3", caption: "" }
   ],
 
-  /* LETTER */
   letter: {
     to: "Dear Kamilochka,",
 
@@ -70,179 +63,180 @@ const CONFIG = {
 
     signature: "with love, ✦"
   }
-
 };
 
-/* ★★★ END OF CUSTOMIZATION AREA ★★★ */
 
-
-/* ======================= WEBSITE ENGINE ======================= */
+/* ======================= ENGINE ======================= */
 
 (() => {
   "use strict";
 
-  const $ = (selector) => document.querySelector(selector);
+  const $ = selector => document.querySelector(selector);
 
-  const esc = (str) => String(str).replace(/[&<>"']/g, (c) => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  }[c]));
+  const esc = value =>
+    String(value).replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[char]));
 
-  /* Supported image extensions */
-  const EXTS = [
+  const EXTENSIONS = [
     "jpg", "jpeg", "png", "webp",
     "JPG", "JPEG", "PNG", "WEBP"
   ];
 
 
-  /* ================= IMAGE LOADER ================= */
+  /* ---------- IMAGE LOADER ---------- */
 
-  /* All images are in the SAME folder as index.html */
+  // Searches directly in the root directory.
 
-  function findImage(base, done) {
+  function findImage(filename, callback) {
+    let index = 0;
 
-    let i = 0;
-
-    function next() {
-
-      if (i >= EXTS.length) {
-        console.warn("Image not found:", base);
-        done(null);
+    function tryNext() {
+      if (index >= EXTENSIONS.length) {
+        callback(null);
         return;
       }
 
-      const url = base + "." + EXTS[i++];
+      const url = filename + "." + EXTENSIONS[index++];
 
       const img = new Image();
 
-      img.onload = () => done(url);
-
-      img.onerror = next;
+      img.onload = () => callback(url);
+      img.onerror = tryNext;
 
       img.src = url;
     }
 
-    next();
+    tryNext();
   }
 
 
-  /* ================= TEXT CONTENT ================= */
+  /* ---------- TEXT ---------- */
 
   $("#p1Title").textContent = CONFIG.page1.title;
-
   $("#openGift").textContent = CONFIG.page1.button;
 
   $("#p2Title").textContent = CONFIG.page2.title;
-
   $("#p2Sub").textContent = CONFIG.page2.subtitle;
-
   $("#toPage3").textContent = CONFIG.page2.nextButton;
 
   $("#letterTo").textContent = CONFIG.letter.to;
 
-  $("#letterBody").innerHTML = CONFIG.letter.paragraphs
-    .map((p) => "<p>" + esc(p) + "</p>")
-    .join("");
+  $("#letterBody").innerHTML =
+    CONFIG.letter.paragraphs
+      .map(paragraph => `<p>${esc(paragraph)}</p>`)
+      .join("");
 
   $("#letterSign").textContent = CONFIG.letter.signature;
 
 
-  /* ================= BACKGROUNDS ================= */
+  /* ---------- BACKGROUNDS ---------- */
 
-  [
+  const backgrounds = [
     ["#page1", CONFIG.backgrounds.page1],
     ["#page3", CONFIG.backgrounds.page3]
-  ].forEach(([selector, base]) => {
+  ];
 
-    findImage(base, (url) => {
-
-      if (!url) return;
+  backgrounds.forEach(([selector, filename]) => {
+    findImage(filename, url => {
+      if (!url) {
+        console.warn("Background not found:", filename);
+        return;
+      }
 
       const element = $(selector);
 
       element.style.backgroundImage = `url("${url}")`;
-
       element.classList.add("has-bg");
-
     });
-
   });
 
 
-  /* ================= PICTURES ================= */
+  /* ---------- PICTURES ---------- */
 
   CONFIG.pics.forEach((picture, index) => {
 
     const figure = document.createElement("figure");
 
-    figure.className = "pic pic-" + (index + 1);
+    figure.className = `pic pic-${index + 1}`;
 
-    figure.innerHTML =
-      '<div class="pic-img"><span>pic' +
-      (index + 1) +
-      "</span></div>" +
-      (picture.caption
-        ? "<figcaption>" + esc(picture.caption) + "</figcaption>"
-        : "");
+    figure.innerHTML = `
+      <div class="pic-img">
+        <span>pic${index + 1}</span>
+      </div>
+
+      ${picture.caption
+        ? `<figcaption>${esc(picture.caption)}</figcaption>`
+        : ""}
+    `;
 
     $("#pics").appendChild(figure);
 
-    findImage(picture.file, (url) => {
+    findImage(picture.file, url => {
 
-      if (!url) return;
+      const imageContainer = figure.querySelector(".pic-img");
 
-      const image = figure.querySelector(".pic-img");
+      if (!url) {
+        console.warn("Picture not found:", picture.file);
+        return;
+      }
 
-      image.style.backgroundImage = `url("${url}")`;
-
-      image.classList.add("filled");
+      imageContainer.style.backgroundImage = `url("${url}")`;
+      imageContainer.classList.add("filled");
 
     });
 
   });
 
 
-  /* ================= PAGE NAVIGATION ================= */
+  /* ---------- PAGE NAVIGATION ---------- */
 
   const pages = [
-    "#page1",
-    "#page2",
-    "#page3"
-  ].map((selector) => $(selector));
+    $("#page1"),
+    $("#page2"),
+    $("#page3")
+  ];
 
+  function showPage(index) {
 
-  function showPage(number) {
-
-    pages.forEach((page, index) => {
-
-      page.classList.toggle("active", index === number);
-
+    pages.forEach((page, i) => {
+      page.classList.toggle("active", i === index);
     });
 
-    window.scrollTo(0, 0);
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
 
-    document.body.dataset.page = number + 1;
-
+    document.body.dataset.page = index + 1;
   }
 
+  $("#openGift").addEventListener("click", () => {
+    showPage(1);
+  });
 
-  $("#openGift").addEventListener("click", () => showPage(1));
+  $("#toPage3").addEventListener("click", () => {
+    showPage(2);
+  });
 
-  $("#toPage3").addEventListener("click", () => showPage(2));
 
-
-  /* ================= AUDIO PLAYER ================= */
+  /* ---------- AUDIO PLAYER ---------- */
 
   const audio = new Audio();
 
-  audio.preload = "auto";
+  audio.preload = "metadata";
 
   let current = -1;
 
   const player = $("#player");
+
+  const nowPlaying = $("#nowPlaying");
+  const progressBar = $("#bar");
+  const playPauseButton = $("#ppBtn");
 
 
   function updateUI() {
@@ -251,7 +245,7 @@ const CONFIG = {
 
     player.classList.toggle("playing", playing);
 
-    $("#ppBtn").textContent = playing ? "❚❚" : "▶";
+    playPauseButton.textContent = playing ? "❚❚" : "▶";
 
     document.querySelectorAll(".tape").forEach((tape, index) => {
 
@@ -267,90 +261,94 @@ const CONFIG = {
   }
 
 
-  /* PLAY SONG */
+  function playSong(index) {
 
-  function play(index) {
+    if (!CONFIG.songs.length) return;
 
-    current = (index + CONFIG.songs.length) % CONFIG.songs.length;
+    current =
+      (index + CONFIG.songs.length) % CONFIG.songs.length;
 
     const song = CONFIG.songs[current];
 
-    audio.src = song.file;
+    audio.pause();
 
-    $("#nowPlaying").textContent =
-      song.title + " — " + song.artist;
+    audio.src = song.file;
+    audio.load();
+
+    nowPlaying.textContent =
+      `${song.title} — ${song.artist}`;
 
     player.hidden = false;
 
     $("#toPage3").hidden = false;
 
-    audio.play().catch((error) => {
+    progressBar.style.width = "0%";
 
-      console.error("Audio playback failed:", error);
+    audio.play()
+      .then(updateUI)
+      .catch(error => {
 
-      $("#nowPlaying").textContent =
-        "Unable to play: " + song.file;
+        console.error("Audio playback error:", error);
 
-    });
+        nowPlaying.textContent =
+          `Unable to play ${song.file}`;
+
+        updateUI();
+
+      });
 
     updateUI();
 
   }
 
 
-  /* AUDIO EVENTS */
+  /* Audio events */
 
   audio.addEventListener("play", updateUI);
 
   audio.addEventListener("pause", updateUI);
 
   audio.addEventListener("ended", () => {
-
-    play(current + 1);
-
+    playSong(current + 1);
   });
-
 
   audio.addEventListener("error", () => {
 
-    if (current >= 0) {
+    if (current < 0) return;
 
-      $("#nowPlaying").textContent =
-        "Song unavailable: " + CONFIG.songs[current].file;
-
-    }
+    nowPlaying.textContent =
+      `File not found: ${CONFIG.songs[current].file}`;
 
     updateUI();
+
+    console.error(
+      "Check that the MP3 file exists in the repository root."
+    );
 
   });
 
 
   audio.addEventListener("timeupdate", () => {
 
-    $("#bar").style.width =
-      (audio.duration
-        ? (audio.currentTime / audio.duration) * 100
-        : 0) + "%";
+    const progress = audio.duration
+      ? (audio.currentTime / audio.duration) * 100
+      : 0;
+
+    progressBar.style.width = `${progress}%`;
 
   });
 
 
-  /* PLAYER BUTTONS */
+  /* Player controls */
 
-  $("#ppBtn").addEventListener("click", () => {
+  playPauseButton.addEventListener("click", () => {
+
+    if (current < 0) return;
 
     if (audio.paused) {
-
-      if (current === -1) {
-        play(0);
-      } else {
-        audio.play().catch(() => {});
-      }
-
+      audio.play().catch(console.error);
     } else {
-
       audio.pause();
-
     }
 
   });
@@ -358,54 +356,58 @@ const CONFIG = {
 
   $("#prevBtn").addEventListener("click", () => {
 
-    play(current <= 0 ? CONFIG.songs.length - 1 : current - 1);
+    if (current >= 0) {
+      playSong(current - 1);
+    }
 
   });
 
 
   $("#nextBtn").addEventListener("click", () => {
 
-    play(current + 1);
+    if (current >= 0) {
+      playSong(current + 1);
+    }
 
   });
 
 
-  /* ================= CASSETTES ================= */
+  /* ---------- CASSETTES ---------- */
 
   CONFIG.songs.forEach((song, index) => {
 
     const button = document.createElement("button");
 
-    button.className = "tape tape-" + song.color;
+    button.className = `tape tape-${song.color}`;
 
     button.setAttribute(
       "aria-label",
-      "Play " + song.title + " by " + song.artist
+      `Play ${song.title} by ${song.artist}`
     );
 
-    button.innerHTML =
+    button.innerHTML = `
+      <span class="t-top">
+        <i class="screw"></i>
+        <i class="screw"></i>
+      </span>
 
-      '<span class="t-top">' +
-        '<i class="screw"></i>' +
-        '<i class="screw"></i>' +
-      '</span>' +
+      <span class="t-label">
+        <b>${esc(song.title)}</b>
+        <em>${esc(song.artist)}</em>
+        <u>side A · ${index + 1}</u>
+      </span>
 
-      '<span class="t-label">' +
-        '<b>' + esc(song.title) + '</b>' +
-        '<em>' + esc(song.artist) + '</em>' +
-        '<u>side A · ' + (index + 1) + '</u>' +
-      '</span>' +
+      <span class="t-window">
+        <i class="reel"></i>
+        <i class="tape-line"></i>
+        <i class="reel"></i>
+      </span>
 
-      '<span class="t-window">' +
-        '<i class="reel"></i>' +
-        '<i class="tape-line"></i>' +
-        '<i class="reel"></i>' +
-      '</span>' +
-
-      '<span class="t-bottom">' +
-        '<i></i>' +
-        '<i></i>' +
-      '</span>';
+      <span class="t-bottom">
+        <i></i>
+        <i></i>
+      </span>
+    `;
 
 
     button.addEventListener("click", () => {
@@ -416,11 +418,11 @@ const CONFIG = {
 
       } else if (index === current) {
 
-        audio.play().catch(() => {});
+        audio.play().catch(console.error);
 
       } else {
 
-        play(index);
+        playSong(index);
 
       }
 
@@ -430,5 +432,9 @@ const CONFIG = {
 
   });
 
+
+  /* ---------- INITIAL STATE ---------- */
+
+  document.body.dataset.page = "1";
 
 })();
